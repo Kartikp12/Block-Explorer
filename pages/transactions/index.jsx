@@ -7,7 +7,7 @@ const Transactions = () => {
   const [transactions, setTransactions] = useState([]);
   const [selectedBlock, setSelectedBlock] = useState(null);
 
-  // run effect only when the router is ready and blockNumber exists
+\
   useEffect(() => {
     if (!router.isReady || !router.query.blockNumber) return;
 
