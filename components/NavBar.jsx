@@ -14,7 +14,7 @@ export default function NavBar() {
     router.push(`/wallet/${search}`);
   }
 
-  // Fetch ETH price
+  
   useEffect(() => {
     const fetchPrice = async () => {
       try {
@@ -35,7 +35,7 @@ export default function NavBar() {
     <nav className="bg-gradient-to-r from-gray-900 via-gray-800 to-black shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
+       
           <Link
             href="/"
             className="text-white text-2xl font-bold tracking-wide hover:text-blue-400 transition-colors"
@@ -43,7 +43,7 @@ export default function NavBar() {
             Block Explorer
           </Link>
 
-          {/* ETH price */}
+  
           <div className="hidden sm:block text-green-400 font-semibold text-lg">
             ETH: ${etherPrice ? etherPrice.toLocaleString() : "--"}
           </div>
@@ -56,12 +56,15 @@ export default function NavBar() {
             >
               Home
             </Link>
-            <Link
-              href="/"
-              className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-md transition-colors"
-            >
-              Go Back
-            </Link>
+            <button
+            onClick={() => {
+              router.back();
+              setMenuOpen(false);
+            }}
+            className="w-full bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-md transition-colors"
+          >
+            Go Back
+          </button>
         
             <input
               type="text"
